@@ -785,6 +785,17 @@
   .rep-total .rep-save{display:block;color:var(--ink);font-size:17px;padding-top:8px;border-top:1px dashed var(--line);}
   .rep-inc-h{padding:16px 20px 6px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);border-top:1px solid var(--line);}
   .rep-inc-h + .rep-row{border-top:none;}
+  .hero-save{display:inline-block;line-height:1.4;margin-top:16px;padding:8px 14px;border-radius:999px;background:var(--paper-2);border:1px solid var(--line);color:var(--ink);font-size:14.5px;text-decoration:none;}
+  .hero-save b{color:var(--emerald-deep);}
+  .hero-save:hover{border-color:var(--emerald);}
+  .m-cta{display:none;}
+  @media (max-width:760px){
+    .m-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.06);transform:translateY(110%);transition:transform .25s ease;}
+    .m-cta.show{transform:none;}
+    .m-cta-txt{display:flex;flex-direction:column;line-height:1.2;font-size:13px;color:var(--ink-soft);}
+    .m-cta-txt b{font-size:15px;color:var(--ink);}
+    .m-cta .btn{padding:11px 18px;white-space:nowrap;}
+  }
   .rep-foot{color:var(--ink-faint);font-size:13px;margin-top:14px;line-height:1.55;}
   @media (max-width:640px){ .rep-row summary{grid-template-columns:minmax(0,1fr) auto 14px;} .rep-was{grid-column:1 / 2;grid-row:2;font-size:13.5px;margin-top:-8px;text-align:left;} .rep-pr{min-width:0;} .rep-head{grid-template-columns:minmax(0,1fr) auto;} .rep-head span:nth-child(2){display:none;} }
   .nt-faq .wrap{max-width:860px;}
@@ -857,8 +868,14 @@
       <a class="btn btn-ghost btn-lg" href="#contact">Contact me</a>
     </div>
     <p class="micro"><span>✓</span> <b>30-day free trial</b> &nbsp;·&nbsp; No card required &nbsp;·&nbsp; <span class="agent-only">Built by a producing agent</span><span class="lender-only">Built by a producing agent — the kind you want to partner with</span></p>
+    <a class="hero-save agent-only" href="#replaces">Replaces about <b>$800 a month</b> in other tools</a>
   </div>
 </section>
+
+<div class="m-cta" id="m-cta" aria-hidden="true">
+  <div class="m-cta-txt"><b>30 days free</b><span>No card required</span></div>
+  <a class="btn btn-primary" href="https://app.nesttrack.io/trial.html" tabindex="-1">Start free trial</a>
+</div>
 
 <!-- VIDEO (below hero) -->
 <section style="padding:0 0 20px;">
@@ -1275,6 +1292,17 @@
       })
       .catch(function(){});
   } catch(e){}
+})();
+</script>
+<script>
+(function(){
+  var bar=document.getElementById('m-cta'); if(!bar||!('IntersectionObserver' in window)) return;
+  var heroCta=document.querySelector('.hero .cta-row'), seen={hero:true, end:false};
+  var ends=[].slice.call(document.querySelectorAll('#pricing, footer'));
+  function upd(){ var on=!seen.hero && !seen.end; bar.classList.toggle('show',on); bar.setAttribute('aria-hidden',on?'false':'true'); var a=bar.querySelector('a'); if(a) a.tabIndex=on?0:-1; }
+  if(heroCta) new IntersectionObserver(function(es){ seen.hero=es[0].isIntersecting || es[0].boundingClientRect.top>0; upd(); }).observe(heroCta);
+  var vis=new Set();
+  if(ends.length) { var io=new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting?vis.add(e.target):vis.delete(e.target); }); seen.end=vis.size>0; upd(); }); ends.forEach(function(el){ io.observe(el); }); }
 })();
 </script>
 </body>
